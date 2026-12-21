@@ -2,6 +2,11 @@
 
 All notable changes to `k-id-prng` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-21
+
+### Added
+- Added `seed_u64`, `next_bool`, `next_f64`, `range`, `fill_bytes`, and `shuffle_i64` public APIs.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification
