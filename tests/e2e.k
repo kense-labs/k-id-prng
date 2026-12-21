@@ -11,5 +11,7 @@ fn main() {
     for j in 256 { var y: u64 = 0; assert(id_prng::next_uint(g, x) == 0 && id_prng::next_uint(b, y) == 0 && x == y); }
     assert(id_prng::below(g, 1, x) == 0 && x == 0);
     for j in 100 { assert(id_prng::below(g, 17, x) == 0 && x < 17); }
+    var big_g = id_prng::Generator { state: 1 };
+    assert(id_prng::below(big_g, 10000000000000000000, x) == 0 && x < 10000000000000000000);
     print("E2E OK");
 }
