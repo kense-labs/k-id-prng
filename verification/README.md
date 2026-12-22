@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `9d1a091519df1ef78d73c1421df75e0c1f939808`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `d29d616afe21feda020dff0c9970666ec8fc9acc`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为非密码用途 xorshift64，按大端接收八字节非零种子，生成可重放序列和拒绝采样的半开范围值。空范围及种子不足保留状态。未证明完整周期和统计质量，不提供安全熵。
-- [独立判据及枚举](model.k) 生成 144 个观察值，期望为真的有 128 个，为假的有 16 个。
+- [独立判据及枚举](model.k) 生成 145 个观察值，期望为真的有 129 个，为假的有 16 个。
 - 输入边界为九种初始状态各连续推进十六次，离线独立按 64 个单独位的索引变换计算结果，检查整个状态和未播种时输出保留。端到端另测短种子、零种子、双实例重放和范围检查。
-- 契约文件 SHA-256 为 `84caca99e85c0c58ab3e1e8698e292f8711376635c60b6ce002f4418c4193d65`。
+- 契约文件 SHA-256 为 `a1a03b7a0f9bfa5f2657762d17bd258ed2c8051ded391fa49e7a47ee30636cd3`。
 
 ## 结果
 
 ```text
-states: 287 generated, 144 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=143 Evaluate=143
-VERDICT: PASS
 states: 289 generated, 145 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=144 Evaluate=144
+VERDICT: PASS
+states: 291 generated, 146 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=145 Evaluate=145
 VERDICT: PASS
 ```
 
